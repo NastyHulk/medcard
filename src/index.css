@@ -1,0 +1,515 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens (Light / Dark / System via color-scheme + light-dark()) ─── */
+:root {
+  color-scheme: light dark;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Raw palette pairs */
+  --bg-canvas-light: #f3f6f9;
+  --bg-canvas-dark: #0a1117;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #111b24;
+  --bg-surface-elevated-light: #f8fafc;
+  --bg-surface-elevated-dark: #172330;
+  --bg-header-light: rgb(255 255 255 / 0.92);
+  --bg-header-dark: rgb(17 27 36 / 0.92);
+
+  --border-light: #d7e1ea;
+  --border-dark: #233344;
+  --border-strong-light: #b8c8d8;
+  --border-strong-dark: #334a61;
+
+  --ink-light: #0f172a;
+  --ink-dark: #f1f5f9;
+  --ink-muted-light: #475569;
+  --ink-muted-dark: #94a3b8;
+  --ink-subtle-light: #64748b;
+  --ink-subtle-dark: #7c8fa6;
+
+  /* Clinical teal brand accent */
+  --accent-light: #0f766e;
+  --accent-dark: #2dd4bf;
+  --accent-hover-light: #0b5a54;
+  --accent-hover-dark: #5eead4;
+  --accent-ink-light: #ffffff;
+  --accent-ink-dark: #042f2e;
+  --accent-soft-light: #e6f6f4;
+  --accent-soft-dark: #103234;
+  --accent-soft-ink-light: #0b5a54;
+  --accent-soft-ink-dark: #99f6e4;
+
+  /* Semantic comparison badges (≥ 4.5:1 contrast) */
+  --cheaper-bg-light: #ecfdf5;
+  --cheaper-bg-dark: #092c22;
+  --cheaper-ink-light: #046c4e;
+  --cheaper-ink-dark: #6ee7b7;
+  --cheaper-border-light: #a7f3d0;
+  --cheaper-border-dark: #145340;
+
+  --premium-bg-light: #fffbeb;
+  --premium-bg-dark: #332208;
+  --premium-ink-light: #92400e;
+  --premium-ink-dark: #fcd34d;
+  --premium-border-light: #fde68a;
+  --premium-border-dark: #61400f;
+
+  --parity-bg-light: #f1f5f9;
+  --parity-bg-dark: #1c2836;
+  --parity-ink-light: #334155;
+  --parity-ink-dark: #cbd5e1;
+  --parity-border-light: #cbd5e1;
+  --parity-border-dark: #334559;
+
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+  --danger-bg-light: #fef2f2;
+  --danger-bg-dark: #3b1313;
+
+  --shadow-card-light: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 12px rgb(15 23 42 / 0.03);
+  --shadow-card-dark: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 16px rgb(0 0 0 / 0.25);
+  --shadow-fab-light: 0 6px 20px rgb(15 118 110 / 0.34), 0 2px 6px rgb(15 23 42 / 0.14);
+  --shadow-fab-dark: 0 8px 24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(45 212 191 / 0.25);
+
+  /* Resolved tokens with prefers-color-scheme fallback */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-surface-elevated: var(--bg-surface-elevated-light);
+  --bg-header: var(--bg-header-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-subtle: var(--ink-subtle-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-ink: var(--accent-ink-light);
+  --accent-soft: var(--accent-soft-light);
+  --accent-soft-ink: var(--accent-soft-ink-light);
+  --cheaper-bg: var(--cheaper-bg-light);
+  --cheaper-ink: var(--cheaper-ink-light);
+  --cheaper-border: var(--cheaper-border-light);
+  --premium-bg: var(--premium-bg-light);
+  --premium-ink: var(--premium-ink-light);
+  --premium-border: var(--premium-border-light);
+  --parity-bg: var(--parity-bg-light);
+  --parity-ink: var(--parity-ink-light);
+  --parity-border: var(--parity-border-light);
+  --danger: var(--danger-light);
+  --danger-bg: var(--danger-bg-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-fab: var(--shadow-fab-light);
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-track: transparent;
+  --target-size: 40px;
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-surface-elevated: var(--bg-surface-elevated-dark);
+    --bg-header: var(--bg-header-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-subtle: var(--ink-subtle-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-soft-ink: var(--accent-soft-ink-dark);
+    --cheaper-bg: var(--cheaper-bg-dark);
+    --cheaper-ink: var(--cheaper-ink-dark);
+    --cheaper-border: var(--cheaper-border-dark);
+    --premium-bg: var(--premium-bg-dark);
+    --premium-ink: var(--premium-ink-dark);
+    --premium-border: var(--premium-border-dark);
+    --parity-bg: var(--parity-bg-dark);
+    --parity-ink: var(--parity-ink-dark);
+    --parity-border: var(--parity-border-dark);
+    --danger: var(--danger-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-fab: var(--shadow-fab-dark);
+    --scrollbar-thumb: #475569;
+  }
+
+  /* Reflect manual <meta name="color-scheme"> override back into CSS */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-surface-elevated: light-dark(var(--bg-surface-elevated-light), var(--bg-surface-elevated-dark));
+    --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-subtle: light-dark(var(--ink-subtle-light), var(--ink-subtle-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-soft-ink: light-dark(var(--accent-soft-ink-light), var(--accent-soft-ink-dark));
+    --cheaper-bg: light-dark(var(--cheaper-bg-light), var(--cheaper-bg-dark));
+    --cheaper-ink: light-dark(var(--cheaper-ink-light), var(--cheaper-ink-dark));
+    --cheaper-border: light-dark(var(--cheaper-border-light), var(--cheaper-border-dark));
+    --premium-bg: light-dark(var(--premium-bg-light), var(--premium-bg-dark));
+    --premium-ink: light-dark(var(--premium-ink-light), var(--premium-ink-dark));
+    --premium-border: light-dark(var(--premium-border-light), var(--premium-border-dark));
+    --parity-bg: light-dark(var(--parity-bg-light), var(--parity-bg-dark));
+    --parity-ink: light-dark(var(--parity-ink-light), var(--parity-ink-dark));
+    --parity-border: light-dark(var(--parity-border-light), var(--parity-border-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
+    --shadow-fab: light-dark(var(--shadow-fab-light), var(--shadow-fab-dark));
+    --scrollbar-thumb: light-dark(#94a3b8, #475569);
+  }
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scroll-padding-top: 8.5rem;
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* Theme toggle icon visibility driven purely by color-scheme state */
+:root .theme-icon-to-dark {
+  display: inline-flex;
+}
+:root .theme-icon-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-light {
+    display: inline-flex;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-light {
+  display: inline-flex;
+}
+
+/* ─── Base layer ─── */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* ─── Horizontal Chip Scroller with Fade Affordances ─── */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.chip-scroller {
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: 1.75rem;
+  --fade-size: 1.75rem;
+}
+
+.chip-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .chip-scroller {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation: reveal-fade-start linear both, hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+/* ─── Responsive Competitor Comparison Table (@container) ─── */
+.comp-table-wrapper {
+  container-type: inline-size;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.comp-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background-color: var(--bg-surface-elevated);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.comp-table tbody th,
+.comp-table tbody td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.comp-table tbody tr:last-child th,
+.comp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@container (width < 460px) {
+  .comp-table,
+  .comp-table thead,
+  .comp-table tbody,
+  .comp-table tr,
+  .comp-table th,
+  .comp-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .comp-table thead {
+    display: none;
+  }
+
+  .comp-table tbody tr {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    padding: 0.8rem 0.9rem;
+    margin-block-end: 0.65rem;
+  }
+
+  .comp-table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .comp-table tbody th,
+  .comp-table tbody td {
+    border-bottom: none;
+    padding: 0;
+  }
+
+  .comp-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand price"
+      "diff diff"
+      "edge edge";
+    gap: 0.4rem 0.75rem;
+    align-items: start;
+  }
+
+  .comp-table tbody th[data-cell="brand"] {
+    grid-area: brand;
+  }
+
+  .comp-table tbody td[data-cell="price"] {
+    grid-area: price;
+    text-align: right;
+  }
+
+  .comp-table tbody td[data-cell="diff"] {
+    grid-area: diff;
+    padding-top: 0.15rem;
+  }
+
+  .comp-table tbody td[data-cell="edge"] {
+    grid-area: edge;
+    padding-top: 0.5rem;
+    margin-top: 0.25rem;
+    border-top: 1px dashed var(--border);
+  }
+}
+
+/* ─── Native Objection Accordion (<details> / <summary>) ─── */
+details.objection-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.objection-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.objection-item .objection-chevron {
+  transition: transform 0.2s ease;
+}
+
+details.objection-item[open] .objection-chevron {
+  transform: rotate(180deg);
+}
+
+details.objection-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.objection-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.objection-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.24s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ─── Native <dialog> Modals & Sheets ─── */
+dialog.medcard-dialog {
+  padding: 0;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.28);
+  max-width: min(32rem, calc(100vw - 1.5rem));
+  width: 100%;
+  border-radius: 1.125rem;
+  margin: auto;
+}
+
+dialog.medcard-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.medcard-dialog.sheet-full {
+  max-width: 34rem;
+  max-height: 100dvh;
+  height: 100dvh;
+  margin: 0 auto;
+  border-radius: 0;
+  border-top: none;
+  border-bottom: none;
+}
+
+@media (min-width: 600px) {
+  dialog.medcard-dialog.sheet-full {
+    height: min(92dvh, 52rem);
+    max-height: 92dvh;
+    margin: auto;
+    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgb(6 12 18 / 0.56);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ─── Safe-area utilities ─── */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom, 0px));
+}
+
+.fab-safe {
+  bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.875rem));
+  right: max(1rem, calc(env(safe-area-inset-right, 0px) + 1rem));
+}
+
+/* ─── Motion-safe subtle card entrance ─── */
+@media (prefers-reduced-motion: no-preference) {
+  .view-enter {
+    animation: view-fade-in 0.18s ease-out;
+  }
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
